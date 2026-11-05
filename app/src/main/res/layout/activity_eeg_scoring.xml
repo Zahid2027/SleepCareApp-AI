@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F8FAFC"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Header Title -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🧠 EEG Data Scoring &amp; Brainwave Analysis"
+            android:textColor="#0F172A"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Upload raw EEG signal files (.csv, .edf, .txt) for sleep stage classification and spectral power density calculation."
+            android:textColor="#64748B"
+            android:textSize="13sp" />
+
+        <!-- File Upload Button -->
+        <Button
+            android:id="@+id/btnUploadEeg"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="20dp"
+            android:backgroundTint="#2563EB"
+            android:text="📁 Browse Storage &amp; Select EEG File"
+            android:textColor="#FFFFFF" />
+
+        <TextView
+            android:id="@+id/tvEegFileStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="No EEG file selected yet"
+            android:textColor="#64748B"
+            android:textSize="14sp" />
+
+        <!-- Score Button -->
+        <Button
+            android:id="@+id/btnScoreEeg"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="20dp"
+            android:backgroundTint="#059669"
+            android:text="Score EEG Data &amp; Classify Sleep Stages"
+            android:textColor="#FFFFFF" />
+
+        <!-- Diagnostic Output Area -->
+        <TextView
+            android:id="@+id/tvEegOutput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="#E2E8F0"
+            android:padding="16dp"
+            android:text="EEG analysis report (Delta, Theta, Alpha, Beta band spectral density and REM/NREM sleep stages) will appear here."
+            android:textColor="#0F172A"
+            android:textSize="14sp" />
+
+    </LinearLayout>
+</ScrollView>

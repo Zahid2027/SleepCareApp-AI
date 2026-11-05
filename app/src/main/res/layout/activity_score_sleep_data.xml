@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F8FAFC"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="😴 Score Sleep Data (1st Upload)"
+            android:textColor="#0F172A"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Upload raw patient sleep recording (.csv, .edf, .txt) to evaluate Apnea-Hypopnea Index (AHI)."
+            android:textColor="#64748B"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/btnUploadSleepData"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="20dp"
+            android:backgroundTint="#2563EB"
+            android:text="📁 Browse Storage &amp; Upload 1st Patient Data"
+            android:textColor="#FFFFFF" />
+
+        <TextView
+            android:id="@+id/tvSleepFileStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="No sleep data file selected yet"
+            android:textColor="#64748B"
+            android:textSize="14sp" />
+
+        <Button
+            android:id="@+id/btnScoreSleepData"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="20dp"
+            android:backgroundTint="#059669"
+            android:text="Score Sleep Apnea &amp; Respiration"
+            android:textColor="#FFFFFF" />
+
+        <TextView
+            android:id="@+id/tvSleepOutput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="#E2E8F0"
+            android:padding="16dp"
+            android:text="1st Patient Sleep report (AHI, SpO2, and respiratory distress) will appear here."
+            android:textColor="#0F172A"
+            android:textSize="14sp" />
+
+    </LinearLayout>
+</ScrollView>

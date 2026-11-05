@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F8FAFC"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="❤️ Cardiac Screening &amp; Symptoms"
+            android:textColor="#0F172A"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/etRestingHr"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="20dp"
+            android:background="#FFFFFF"
+            android:hint="Resting Heart Rate (bpm)"
+            android:inputType="number"
+            android:padding="12dp"
+            android:textColor="#0F172A"
+            android:textColorHint="#94A3B8" />
+
+        <CheckBox
+            android:id="@+id/cbBrady"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:buttonTint="#DC2626"
+            android:paddingStart="8dp"
+            android:text="Bradycardia (&lt; 60 bpm)"
+            android:textColor="#0F172A"
+            android:textSize="15sp" />
+
+        <CheckBox
+            android:id="@+id/cbTachy"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:buttonTint="#DC2626"
+            android:paddingStart="8dp"
+            android:text="Tachycardia (&gt; 100 bpm)"
+            android:textColor="#0F172A"
+            android:textSize="15sp" />
+
+        <CheckBox
+            android:id="@+id/cbArrhythmia"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:buttonTint="#DC2626"
+            android:paddingStart="8dp"
+            android:text="Irregular Rhythm / R-R Spikes"
+            android:textColor="#0F172A"
+            android:textSize="15sp" />
+
+        <Button
+            android:id="@+id/btnAssess"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="24dp"
+            android:backgroundTint="#DC2626"
+            android:text="Assess Heart Status"
+            android:textColor="#FFFFFF" />
+
+        <TextView
+            android:id="@+id/tvCardiacOutput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="#E2E8F0"
+            android:padding="16dp"
+            android:text="Assessment result will appear here."
+            android:textColor="#0F172A"
+            android:textSize="14sp" />
+    </LinearLayout>
+</ScrollView>
