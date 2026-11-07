@@ -3,66 +3,230 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#F8FAFC"
-    android:padding="20dp">
+    android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:padding="16dp">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="📊 Sleep &amp; Cardiac Data Scoring"
+            android:text="Cardiac ECG Scoring &amp; Diagnostic Module"
             android:textColor="#0F172A"
             android:textSize="20sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Feature 1: ECG Data Import -->
+        <Button
+            android:id="@+id/btnUploadCardiac"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:text="1. Import ECG File (.CSV / .EDF / .TXT)"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#2563EB"
+            android:layout_marginBottom="12dp" />
 
         <TextView
+            android:id="@+id/tvFileName"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="Upload raw signal recording (.csv, .edf, .txt) for automated analysis."
+            android:text="No ECG file imported yet"
             android:textColor="#64748B"
-            android:textSize="13sp" />
+            android:textSize="14sp"
+            android:layout_marginBottom="16dp" />
 
-        <Button
-            android:id="@+id/btnSelectFile"
-            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:layout_marginTop="24dp"
-            android:text="📁 Browse Storage &amp; Upload Data"
-            android:textColor="#2563EB" />
-
-        <TextView
-            android:id="@+id/tvFileStatus"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="No file selected yet"
-            android:textColor="#475569"
-            android:textSize="13sp" />
-
-        <Button
-            android:id="@+id/btnProcessScore"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:layout_marginTop="20dp"
-            android:backgroundTint="#059669"
-            android:enabled="false"
-            android:text="Score Raw Data &amp; Generate Report"
-            android:textColor="#FFFFFF" />
-
-        <TextView
-            android:id="@+id/tvReportOutput"
+        <LinearLayout
+            android:id="@+id/layoutCardiacResults"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:background="#E2E8F0"
-            android:padding="16dp"
-            android:textColor="#0F172A"
-            android:textSize="13sp" />
+            android:orientation="vertical"
+            android:visibility="gone">
 
+            <!-- Feature 2: ECG Signal Visualization -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="2. ECG Waveform &amp; R-Peak Visualizer"
+                android:textColor="#0F172A"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp" />
+
+            <com.github.mikephil.charting.charts.LineChart
+                android:id="@+id/ecgChart"
+                android:layout_width="match_parent"
+                android:layout_height="220dp"
+                android:background="#FFFFFF"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Features 3, 4, 5 & 6: Metrics Grid -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Biomedical Feature Analysis"
+                android:textColor="#0F172A"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp" />
+
+            <GridLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:columnCount="2"
+                android:rowCount="2"
+                android:layout_marginBottom="16dp">
+
+                <!-- Feature 3: Heart Rate -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:orientation="vertical"
+                    android:padding="12dp"
+                    android:background="#FFFFFF"
+                    android:layout_margin="4dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="3. Heart Rate (BPM)"
+                        android:textColor="#64748B"
+                        android:textSize="12sp" />
+                    <TextView
+                        android:id="@+id/tvHeartRate"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0 BPM"
+                        android:textColor="#0F172A"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- Feature 4: R-Peak Detection -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:orientation="vertical"
+                    android:padding="12dp"
+                    android:background="#FFFFFF"
+                    android:layout_margin="4dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="4. R-Peaks Detected"
+                        android:textColor="#64748B"
+                        android:textSize="12sp" />
+                    <TextView
+                        android:id="@+id/tvRPeaks"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0 Beats"
+                        android:textColor="#0F172A"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- Feature 5: RR Interval Analysis -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:orientation="vertical"
+                    android:padding="12dp"
+                    android:background="#FFFFFF"
+                    android:layout_margin="4dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="5. Mean RR Interval"
+                        android:textColor="#64748B"
+                        android:textSize="12sp" />
+                    <TextView
+                        android:id="@+id/tvMeanRR"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0 ms"
+                        android:textColor="#0F172A"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- Feature 6: HRV Calculation -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:orientation="vertical"
+                    android:padding="12dp"
+                    android:background="#FFFFFF"
+                    android:layout_margin="4dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="6. HRV (SDNN / RMSSD)"
+                        android:textColor="#64748B"
+                        android:textSize="12sp" />
+                    <TextView
+                        android:id="@+id/tvHrvMetrics"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0 / 0 ms"
+                        android:textColor="#0F172A"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </GridLayout>
+
+            <!-- Feature 7: Abnormality Screening -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="7. Cardiac Abnormality Screening"
+                android:textColor="#0F172A"
+                android:textStyle="bold"
+                android:layout_marginBottom="4dp" />
+            <TextView
+                android:id="@+id/tvAbnormality"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="No abnormalities detected"
+                android:textColor="#DC2626"
+                android:textStyle="bold"
+                android:background="#FEE2E2"
+                android:padding="12dp"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Feature 8: Cardiac Data Scoring -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="8. Cardiac Risk Score"
+                android:textColor="#0F172A"
+                android:textStyle="bold"
+                android:layout_marginBottom="4dp" />
+            <TextView
+                android:id="@+id/tvCardiacScore"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Overall Score: 95/100 (Low Risk)"
+                android:textColor="#16A34A"
+                android:textStyle="bold"
+                android:background="#DCFCE7"
+                android:padding="12dp"
+                android:layout_marginBottom="20dp" />
+
+            <!-- Feature 9: Clinical Report Generation -->
+            <Button
+                android:id="@+id/btnGenerateReport"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:text="9. Export Clinical PDF Report"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#059669"
+                android:layout_marginBottom="24dp" />
+
+        </LinearLayout>
     </LinearLayout>
 </ScrollView>
