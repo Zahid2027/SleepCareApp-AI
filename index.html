@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SleepCare AI — Mobile Edge-AI Polysomnography & Sleep Apnea Screening</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 bg-slate-950/85 backdrop-blur border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-lg bg-sky-500 flex items-center justify-center font-extrabold text-slate-950 text-lg">S</div>
+        <span class="font-bold text-lg tracking-tight text-white">SleepCare <span class="text-sky-400">AI</span></span>
+      </div>
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+        <a href="#features" class="hover:text-sky-400 transition">Core Modules</a>
+        <a href="#architecture" class="hover:text-sky-400 transition">Edge-AI Pipeline</a>
+        <a href="#metrics" class="hover:text-sky-400 transition">Validation</a>
+        <a href="#team" class="hover:text-sky-400 transition">Team</a>
+      </nav>
+      <a href="#download" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-sm px-4 py-2 rounded-lg transition">
+        Download APK
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden pt-20 pb-24 px-6">
+    <div class="max-w-5xl mx-auto text-center">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-400 text-xs font-semibold uppercase tracking-wider mb-6">
+        Dongshin University • Dept. of Software Convergence
+      </div>
+      <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight">
+        Clinical-Grade Sleep Apnea &amp; EEG Scoring on <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-emerald-400">Mobile Edge AI</span>
+      </h1>
+      <p class="mt-6 text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
+        An offline-capable Android diagnostic platform analyzing single-lead ECG, SpO2 desaturation, and multi-channel EEG waveforms directly on-device—eliminating cloud latency and protecting patient privacy.
+      </p>
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+        <a href="#download" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold px-7 py-3.5 rounded-xl text-base shadow-lg shadow-sky-500/20 transition">
+          Get Android APK (v1.0)
+        </a>
+        <a href="https://github.com/Zahid2027/SleepCareApp-AI" target="_blank" class="bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white font-semibold px-7 py-3.5 rounded-xl text-base transition">
+          View GitHub &amp; RTM
+        </a>
+      </div>
+
+      <!-- Key Stats Bar -->
+      <div id="metrics" class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5">
+          <div class="text-3xl font-extrabold text-sky-400">96.4%</div>
+          <div class="text-xs text-slate-400 mt-1 uppercase font-semibold">Dual-Fusion Accuracy</div>
+        </div>
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5">
+          <div class="text-3xl font-extrabold text-emerald-400">250 Hz</div>
+          <div class="text-xs text-slate-400 mt-1 uppercase font-semibold">On-Device DSP Sampling</div>
+        </div>
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5">
+          <div class="text-3xl font-extrabold text-amber-400">0 ms</div>
+          <div class="text-xs text-slate-400 mt-1 uppercase font-semibold">Cloud Upload Latency</div>
+        </div>
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5">
+          <div class="text-3xl font-extrabold text-purple-400">3 Formats</div>
+          <div class="text-xs text-slate-400 mt-1 uppercase font-semibold">.CSV • .EDF • .TXT</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Modules -->
+  <section id="features" class="py-20 px-6 bg-slate-900/50 border-t border-b border-slate-800">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <h2 class="text-3xl font-bold text-white">Core Diagnostic &amp; Software Convergence Modules</h2>
+        <p class="text-slate-400 mt-3">Built natively in Kotlin with MPAndroidChart and hardware-bound security.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6">
+          <div class="w-10 h-10 rounded-lg bg-sky-500/15 text-sky-400 flex items-center justify-center font-bold mb-4">01</div>
+          <h3 class="text-lg font-bold text-white">Cardiac ECG &amp; Apnea Scoring</h3>
+          <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+            Detects R-peaks, computes time-domain HRV metrics (<strong>SDNN</strong> &amp; <strong>RMSSD</strong>), and correlates SpO2 drops (&lt;90%) to calculate Apnea-Hypopnea Index (<strong>AHI</strong>) severity.
+          </p>
+        </div>
+
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6">
+          <div class="w-10 h-10 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center font-bold mb-4">02</div>
+          <h3 class="text-lg font-bold text-white">EEG Spectral Sleep Staging</h3>
+          <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+            Extracts power across <strong>Delta (0.5–4 Hz)</strong>, <strong>Theta</strong>, <strong>Alpha</strong>, and <strong>Beta</strong> bands to classify Wake, Light Sleep (N1/N2), and Deep Slow-Wave Sleep (N3).
+          </p>
+        </div>
+
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6">
+          <div class="w-10 h-10 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center font-bold
