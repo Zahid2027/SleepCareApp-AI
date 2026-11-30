@@ -101,4 +101,100 @@
         </div>
 
         <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6">
-          <div class="w-10 h-10 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center font-bold
+          <div class="w-10 h-10 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center font-bold mb-4">03</div>
+          <h3 class="text-lg font-bold text-white">Hardware-Bound Edge Security</h3>
+          <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+            Binds local clinical execution to physical devices via <code class="text-sky-300">Settings.Secure.ANDROID_ID</code> and activation key verification while exporting native PDF reports.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Edge-AI Pipeline -->
+  <section id="architecture" class="py-20 px-6">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-3xl font-bold text-white text-center mb-12">On-Device Edge-AI Processing Pipeline</h2>
+      <div class="grid sm:grid-cols-4 gap-4 text-center">
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+          <div class="text-xs font-bold text-sky-400 uppercase">Step 1</div>
+          <div class="font-bold text-white mt-1">Universal Ingestion</div>
+          <p class="text-xs text-slate-400 mt-2">Wildcard MIME (<code class="text-slate-300">*/*</code>) loader for .csv, .edf, and .txt files</p>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+          <div class="text-xs font-bold text-sky-400 uppercase">Step 2</div>
+          <div class="font-bold text-white mt-1">Signal Conditioning</div>
+          <p class="text-xs text-slate-400 mt-2">Artifact rejection, R-R matrix extraction &amp; spectral band splitting</p>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+          <div class="text-xs font-bold text-sky-400 uppercase">Step 3</div>
+          <div class="font-bold text-white mt-1">Edge Classification</div>
+          <p class="text-xs text-slate-400 mt-2">Dual ECG + SpO2 anomaly scoring &amp; composite 0–100 index</p>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+          <div class="text-xs font-bold text-sky-400 uppercase">Step 4</div>
+          <div class="font-bold text-white mt-1">PDF Clinical Export</div>
+          <p class="text-xs text-slate-400 mt-2">Interactive waveform charts &amp; native Android <code class="text-slate-300">PdfDocument</code> report</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Download / Demo Section -->
+  <section id="download" class="py-16 px-6">
+    <div class="max-w-4xl mx-auto bg-gradient-to-br from-slate-900 to-slate-950 border border-sky-500/30 rounded-3xl p-8 sm:p-12 text-center">
+      <h2 class="text-3xl font-bold text-white">Test SleepCare AI on Android</h2>
+      <p class="text-slate-300 mt-3 max-w-xl mx-auto text-sm sm:text-base">
+        Download the compiled APK for evaluation on Android 10+ devices. Use activation key <span class="font-mono bg-slate-800 text-sky-300 px-2 py-0.5 rounded">SLEEPCARE-2026</span> on first launch.
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-4">
+        <a href="https://github.com/Zahid2027/SleepCareApp-AI/releases" target="_blank" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold px-6 py-3 rounded-xl transition">
+          Download Release APK
+        </a>
+        <a href="https://physionet.org/content/apnea-ecg/1.0.0/" target="_blank" class="bg-slate-800 hover:bg-slate-700 text-white font-semibold px-6 py-3 rounded-xl transition">
+          PhysioNet Sample Data
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section id="team" class="py-20 px-6 border-t border-slate-800">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-3xl font-bold text-white text-center mb-12">Research &amp; Engineering Team</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+          <div class="text-xs font-bold text-sky-400 uppercase">Team Lead &amp; Architect</div>
+          <h3 class="text-lg font-bold text-white mt-1">Hasan Zahid</h3>
+          <div class="text-xs font-mono text-slate-400 mt-0.5">Student ID: 2577530</div>
+          <p class="text-sm text-slate-400 mt-3">
+            Universal MIME file ingestion (<code class="text-slate-300">*/*</code>), R-peak &amp; HRV extraction (SDNN/RMSSD), and hardware-bound security (<code class="text-slate-300">ANDROID_ID</code>).
+          </p>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+          <div class="text-xs font-bold text-emerald-400 uppercase">Edge AI &amp; Model Lead</div>
+          <h3 class="text-lg font-bold text-white mt-1">Abir Md Refat Islam</h3>
+          <div class="text-xs font-mono text-slate-400 mt-0.5">Student ID: 2577521</div>
+          <p class="text-sm text-slate-400 mt-3">
+            Lightweight on-device signal windowing, anomaly thresholding, AHI risk scoring matrix, and dual-modal ECG + SpO2 classification.
+          </p>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+          <div class="text-xs font-bold text-amber-400 uppercase">Multi-Modal &amp; UI Lead</div>
+          <h3 class="text-lg font-bold text-white mt-1">Jahan Tahmina</h3>
+          <div class="text-xs font-mono text-slate-400 mt-0.5">Student ID: 2577523</div>
+          <p class="text-sm text-slate-400 mt-3">
+            EEG spectral frequency band mapping (Delta, Theta, Alpha, Beta), real-time MPAndroidChart rendering, and clinical PDF report generation.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800 py-8 px-6 text-center text-xs text-slate-500">
+    SleepCare AI • Master's Program in Software Convergence, Dongshin University (2026)
+  </footer>
+
+</body>
+</html>
