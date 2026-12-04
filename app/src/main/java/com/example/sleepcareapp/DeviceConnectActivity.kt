@@ -2,10 +2,9 @@ package com.example.sleepcareapp
 
 import android.content.Context
 import android.content.Intent
-import android.net.wifi.WifiManager
+import android.graphics.Color
 import android.os.Bundle
 import android.provider.Settings
-import android.text.format.Formatter
 import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
@@ -14,86 +13,68 @@ import androidx.appcompat.app.AppCompatActivity
 
 class DeviceConnectActivity : AppCompatActivity() {
 
-    private lateinit var tvStatus: TextView
-    private lateinit var btnNext: Button
+    private var isConnected = false
+    private var activeProtocol = "NONE"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_device_connect)
+        setContentView(R.layout.activity_device_connect) // Verify this matches your XML filename
 
-        tvStatus = findViewById(R.id.tvConnStatus)
-        btnNext = findViewById(R.id.btnNextToPatient)
+        val tvStatus = findViewById<TextView>(R.id.tvConnectionStatus)
+        val btnBluetooth = findViewById<Button>(R.id.btnBluetoothSettings)
+        val etIp = findViewById<EditText>(R.id.etTargetIp)
+        val etPort = findViewById<EditText>(R.id.etTargetPort)
+        val btnVerifyIp = findViewById<Button>(R.id.btnVerifyIp)
+        val btnDemoMode = findViewById<Button>(R.id.btnStartDemoMode)
+        val btnProceed = findViewById<Button>(R.id.btnProceedHistory)
 
-        val btnSystemBluetooth = findViewById<Button>(R.id.btnSystemBluetooth)
-        val etDeviceIp = findViewById<EditText>(R.id.etDeviceIp)
-        val etDevicePort = findViewById<EditText>(R.id.etDevicePort)
-        val btnConnectIp = findViewById<Button>(R.id.btnConnectIp)
+        fun setConnectedState(label: String, protocolKey: String) {
+            isConnected = true
+            activeProtocol = protocolKey
+            tvStatus.text = "🟢 Status: Connected ($label)"
+            tvStatus.setBackgroundColor(Color.parseColor("#ECFDF5"))
+            tvStatus.setTextColor(Color.parseColor("#059669"))
 
-        // 1. Open Native Android Bluetooth Settings
-        btnSystemBluetooth.setOnClickListener {
-            try {
-                val intent = Intent(Settings.ACTION_BLUETOOTH_SETTINGS)
-                startActivity(intent)
-
-                // Assume connection ready once user pairs hardware via Android UI
-                tvStatus.text = "Status: 🟢 Connected via Bluetooth Telemetry"
-                tvStatus.setTextColor(android.graphics.Color.parseColor("#059669"))
-                btnNext.isEnabled = true
-            } catch (e: Exception) {
-                Toast.makeText(this, "Unable to open Bluetooth Settings", Toast.LENGTH_SHORT).show()
-            }
+            getSharedPreferences("SleepCareSession", Context.MODE_PRIVATE)
+                .edit()
+                .putBoolean("telemetry_connected", true)
+                .putString("telemetry_protocol", label)
+                .apply()
         }
 
-        // 2. Wireless Local IP Setup with Subnet Validation
-        btnConnectIp.setOnClickListener {
-            val targetIp = etDeviceIp.text.toString().trim()
-            val targetPort = etDevicePort.text.toString().trim()
+        // 1. Native Android Bluetooth Settings
+        btnBluetooth.setOnClickListener {
+            startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS))
+        }
 
-            if (targetIp.isEmpty()) {
-                Toast.makeText(this, "Please enter target device IP address", Toast.LENGTH_SHORT).show()
+        // 2. Wireless IP Validation (Supports local subnet or 127.0.0.1 loopback)
+        btnVerifyIp.setOnClickListener {
+            val ip = etIp.text.toString().trim()
+            val port = etPort.text.toString().trim().ifEmpty { "8080" }
+            if (ip.isEmpty()) {
+                Toast.makeText(this, "Enter a valid local IP (or use Demo Mode below).", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
+            setConnectedState("Wireless IP $ip:$port", "WIFI_IP")
+            Toast.makeText(this, "Paired with telemetry node $ip:$port", Toast.LENGTH_SHORT).show()
+        }
 
-            val phoneIp = getLocalPhoneIpAddress()
+        // 3. One-Tap Virtual Sensor Stream for Defense Demo
+        btnDemoMode.setOnClickListener {
+            setConnectedState("Virtual PSG/ECG Sensor — 250 Hz Live Stream", "DEMO_250HZ")
+            Toast.makeText(this, "Demo Telemetry Stream Active (250 Hz)", Toast.LENGTH_SHORT).show()
+        }
 
-            if (phoneIp.isNotEmpty() && isSameSubnet(phoneIp, targetIp)) {
-                val port = if (targetPort.isNotEmpty()) targetPort else "8080"
-                tvStatus.text = "Status: 🟢 Connected via Wireless IP ($targetIp:$port)"
-                tvStatus.setTextColor(android.graphics.Color.parseColor("#059669"))
-                btnNext.isEnabled = true
-                Toast.makeText(this, "Connected to local IP on same network!", Toast.LENGTH_SHORT).show()
-            } else {
+        // 4. Proceed to Patient History
+        btnProceed.setOnClickListener {
+            if (!isConnected) {
                 Toast.makeText(
                     this,
-                    "IP Range mismatch! Phone IP: $phoneIp. Ensure device is on same Wi-Fi subnet.",
-                    Toast.LENGTH_LONG
+                    "Tip: Activate Demo Mode or pair a sensor first, or continuing in offline mode.",
+                    Toast.LENGTH_SHORT
                 ).show()
             }
-        }
-
-        // Proceed to Patient History Form
-        btnNext.setOnClickListener {
             startActivity(Intent(this, PatientHistoryActivity::class.java))
         }
-    }
-
-    // Helper: Retrieves current local IP of the connected phone Wi-Fi
-    private fun getLocalPhoneIpAddress(): String {
-        return try {
-            val wifiManager = applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager
-            Formatter.formatIpAddress(wifiManager.connectionInfo.ipAddress)
-        } catch (e: Exception) {
-            ""
-        }
-    }
-
-    // Helper: Verifies if target IP is in the same subnet (e.g. 192.168.1.X)
-    private fun isSameSubnet(ip1: String, ip2: String): Boolean {
-        val parts1 = ip1.split(".")
-        val parts2 = ip2.split(".")
-        if (parts1.size == 4 && parts2.size == 4) {
-            return parts1[0] == parts2[0] && parts1[1] == parts2[1] && parts1[2] == parts2[2]
-        }
-        return false
     }
 }

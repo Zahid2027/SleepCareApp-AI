@@ -1,93 +1,211 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F8FAFC"
-    android:padding="16dp">
+    android:background="#FFFFFF"
+    android:fitsSystemWindows="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:padding="20dp">
 
+        <!-- Header -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="⚖️ BMI &amp; OSA Risk Calculator"
             android:textColor="#0F172A"
-            android:textSize="20sp"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="16dp"
+            android:text="Anthropometric &amp; Sleep Apnea Risk Screening"
+            android:textColor="#64748B"
+            android:textSize="13sp" />
+
+        <!-- 1. Height Input + Unit Selector Row -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Height"
+            android:textColor="#334155"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/etHeightPrimary"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_weight="1"
+                android:background="@android:drawable/edit_text"
+                android:hint="Height (cm)"
+                android:inputType="numberDecimal"
+                android:paddingHorizontal="14dp"
+                android:textColor="#0F172A"
+                android:textSize="16sp" />
+
+            <!-- Shown only when ft / in is selected -->
+            <EditText
+                android:id="@+id/etHeightInches"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_marginStart="8dp"
+                android:layout_weight="0.8"
+                android:background="@android:drawable/edit_text"
+                android:hint="Inches"
+                android:inputType="numberDecimal"
+                android:paddingHorizontal="14dp"
+                android:textColor="#0F172A"
+                android:textSize="16sp"
+                android:visibility="gone" />
+
+            <Spinner
+                android:id="@+id/spinnerHeightUnit"
+                android:layout_width="105dp"
+                android:layout_height="52dp"
+                android:layout_marginStart="8dp" />
+        </LinearLayout>
+
+        <!-- 2. Weight Input -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Weight (kg)"
+            android:textColor="#334155"
+            android:textSize="13sp"
             android:textStyle="bold" />
 
         <EditText
-            android:id="@+id/etBmiHeight"
+            android:id="@+id/etWeight"
             android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:layout_marginTop="16dp"
-            android:background="#FFFFFF"
-            android:hint="Height (cm)"
-            android:inputType="numberDecimal"
-            android:padding="12dp"
-            android:textColor="#0F172A"
-            android:textColorHint="#94A3B8" />
-
-        <EditText
-            android:id="@+id/etBmiWeight"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:layout_marginTop="10dp"
-            android:background="#FFFFFF"
+            android:layout_height="52dp"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="16dp"
+            android:background="@android:drawable/edit_text"
             android:hint="Weight (kg)"
             android:inputType="numberDecimal"
-            android:padding="12dp"
+            android:paddingHorizontal="14dp"
             android:textColor="#0F172A"
-            android:textColorHint="#94A3B8" />
+            android:textSize="16sp" />
 
-        <Button
-            android:id="@+id/btnCalcBmi"
+        <!-- 3. Optional Clinical Apnea Indicators (Never Mandatory) -->
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:layout_marginTop="16dp"
-            android:backgroundTint="#2563EB"
-            android:text="Calculate BMI &amp; Assess OSA Risk"
-            android:textColor="#FFFFFF" />
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:background="#F8FAFC"
+            android:orientation="vertical"
+            android:padding="14dp">
 
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Optional Apnea Screening Indicators (STOP-BANG)"
+                android:textColor="#0F172A"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:layout_marginBottom="8dp"
+                android:text="Leave blank or unchecked if unknown—BMI still calculates normally."
+                android:textColor="#64748B"
+                android:textSize="11sp" />
+
+            <EditText
+                android:id="@+id/etNeckCircumference"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginBottom="6dp"
+                android:background="@android:drawable/edit_text"
+                android:hint="Neck Circumference in cm (Optional, e.g. 38)"
+                android:inputType="numberDecimal"
+                android:paddingHorizontal="12dp"
+                android:textColor="#0F172A"
+                android:textSize="14sp" />
+
+            <CheckBox
+                android:id="@+id/cbSnoring"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Loud snoring reported (Optional)"
+                android:textColor="#334155"
+                android:textSize="13sp" />
+
+            <CheckBox
+                android:id="@+id/cbFatigue"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Frequent daytime fatigue or drowsiness (Optional)"
+                android:textColor="#334155"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <!-- 4. Calculate Button -->
+        <Button
+            android:id="@+id/btnCalculateBmi"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:backgroundTint="#2563EB"
+            android:text="CALCULATE BMI &amp; ASSESS OSA RISK"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold" />
+
+        <!-- 5. Result Output Box -->
         <TextView
-            android:id="@+id/tvBmiOutput"
+            android:id="@+id/tvBmiResult"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:background="#E2E8F0"
+            android:background="#F1F5F9"
             android:padding="16dp"
             android:text="Calculated score will appear here."
             android:textColor="#0F172A"
             android:textSize="14sp"
             android:textStyle="bold" />
 
-        <!-- Reference Ranges Card -->
+        <!-- 6. Reference Ranges -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:background="#FFFFFF"
+            android:layout_marginTop="16dp"
+            android:background="#F8FAFC"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="14dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="📊 Standard BMI Reference Ranges"
+                android:layout_marginBottom="6dp"
+                android:text="📊 Standard BMI &amp; OSA Risk Reference"
                 android:textColor="#0F172A"
-                android:textSize="15sp"
+                android:textSize="14sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
                 android:lineSpacingExtra="4dp"
-                android:text="• Underweight: &lt; 18.5 kg/m² (Low OSA Risk)\n• Normal Weight: 18.5 – 24.9 kg/m² (Normal)\n• Overweight: 25.0 – 29.9 kg/m² (Moderate OSA Risk)\n• Obese (Class 1): 30.0 – 34.9 kg/m² (High OSA Risk)\n• Severe Obesity: ≥ 35.0 kg/m² (Very High Risk)"
+                android:text="• Underweight: &lt; 18.5 kg/m² (Low OSA Risk)\n• Normal Weight: 18.5 – 24.9 kg/m² (Normal)\n• Overweight: 25.0 – 29.9 kg/m² (Moderate OSA Risk)\n• Obese (Class 1): 30.0 – 34.9 kg/m² (High OSA Risk)\n• Severe Obesity: ≥ 35.0 kg/m² (Very High Risk)\n• Clinical Escalator: Neck &gt; 40 cm or Snoring + Fatigue"
                 android:textColor="#475569"
-                android:textSize="13sp" />
+                android:textSize="12sp" />
         </LinearLayout>
 
     </LinearLayout>

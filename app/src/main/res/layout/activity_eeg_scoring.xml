@@ -2,108 +2,81 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F8FAFC"
-    android:fillViewport="true">
+    android:background="#FFFFFF"
+    android:fitsSystemWindows="true"
+    android:padding="20dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="16dp">
+        android:orientation="vertical">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="🧠 EEG Brainwave Sleep Staging Module"
+            android:text="🧠 EEG Spectral &amp; Sleep Stage Scoring"
             android:textColor="#0F172A"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="16dp" />
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Upload raw EEG recording (.csv, .edf, .txt) for frequency-band power and sleep stage staging."
+            android:textColor="#64748B"
+            android:textSize="13sp" />
 
         <Button
             android:id="@+id/btnUploadEeg"
             android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:text="Import EEG Dataset (.CSV / .EDF / .TXT)"
-            android:textColor="#FFFFFF"
+            android:layout_height="52dp"
+            android:layout_marginTop="20dp"
             android:backgroundTint="#2563EB"
-            android:layout_marginBottom="12dp" />
+            android:text="📁 BROWSE STORAGE &amp; UPLOAD EEG DATA"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold" />
 
         <TextView
-            android:id="@+id/tvEegFileName"
+            android:id="@+id/tvEegFileStatus"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="No EEG file loaded yet"
+            android:layout_marginTop="8dp"
+            android:text="No EEG file selected yet"
             android:textColor="#64748B"
-            android:textSize="14sp"
-            android:layout_marginBottom="16dp" />
+            android:textSize="13sp" />
 
-        <LinearLayout
-            android:id="@+id/layoutEegResults"
+        <Button
+            android:id="@+id/btnAnalyzeEeg"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="16dp"
+            android:backgroundTint="#7C3AED"
+            android:text="ANALYZE EEG BANDS &amp; SLEEP STAGE"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvEegOutput"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:visibility="gone">
+            android:layout_marginTop="16dp"
+            android:background="#F1F5F9"
+            android:lineSpacingExtra="4dp"
+            android:padding="16dp"
+            android:text="EEG Spectral Power (Delta, Theta, Alpha, Beta) and Sleep Stage report will appear here."
+            android:textColor="#0F172A"
+            android:textSize="14sp" />
 
-            <!-- Dominant Band -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Dominant Frequency Band"
-                android:textColor="#64748B"
-                android:textSize="12sp" />
+        <Button
+            android:id="@+id/btnExportEegPdf"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="16dp"
+            android:backgroundTint="#0F172A"
+            android:text="📄 EXPORT EEG SPECTRAL PDF REPORT"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold" />
 
-            <TextView
-                android:id="@+id/tvDominantBand"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Delta (0.5 - 4 Hz)"
-                android:textColor="#0F172A"
-                android:textSize="18sp"
-                android:textStyle="bold"
-                android:background="#FFFFFF"
-                android:padding="12dp"
-                android:layout_marginBottom="12dp" />
-
-            <!-- Sleep Stage -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Inferred Sleep Stage"
-                android:textColor="#64748B"
-                android:textSize="12sp" />
-
-            <TextView
-                android:id="@+id/tvSleepStage"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Stage N3 (Deep Slow-Wave Sleep)"
-                android:textColor="#16A34A"
-                android:textSize="18sp"
-                android:textStyle="bold"
-                android:background="#DCFCE7"
-                android:padding="12dp"
-                android:layout_marginBottom="12dp" />
-
-            <!-- Signal Quality -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Signal Integrity &amp; Quality"
-                android:textColor="#64748B"
-                android:textSize="12sp" />
-
-            <TextView
-                android:id="@+id/tvSignalQuality"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Optimal (SNR > 15 dB)"
-                android:textColor="#0F172A"
-                android:textSize="16sp"
-                android:background="#FFFFFF"
-                android:padding="12dp"
-                android:layout_marginBottom="16dp" />
-
-        </LinearLayout>
     </LinearLayout>
 </ScrollView>
