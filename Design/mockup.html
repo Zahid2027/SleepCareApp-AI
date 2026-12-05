@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SleepCare AI — Initial UI Mockups (v1 Baseline)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #FFFFFF;
+      color: #0F172A;
+      margin: 0;
+      padding: 40px 24px;
+      line-height: 1.45;
+    }
+    .header {
+      max-width: 1120px;
+      margin: 0 auto 32px auto;
+      border-bottom: 1px solid #E2E8F0;
+      padding-bottom: 16px;
+    }
+    .header h1 {
+      font-size: 24px;
+      margin: 0 0 6px 0;
+    }
+    .header p {
+      font-size: 14px;
+      color: #475569;
+      margin: 0;
+    }
+    .note {
+      max-width: 1120px;
+      margin: 0 auto 28px auto;
+      padding: 12px 16px;
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      font-size: 13px;
+      color: #334155;
+    }
+    .grid {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+    }
+    .card {
+      border: 1px solid #CBD5E1;
+      border-radius: 16px;
+      padding: 12px;
+      background: #F8FAFC;
+    }
+    .card img {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid #E2E8F0;
+      display: block;
+    }
+    .caption-title {
+      font-size: 14px;
+      font-weight: bold;
+      margin-top: 10px;
+      color: #0F172A;
+    }
+    .caption-sub {
+      font-size: 12px;
+      color: #64748B;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>SleepCare AI — Initial UI Wireframes &amp; Prototype Baseline (v1)</h1>
+    <p>Dongshin University &bull; Dept. of Software Convergence | Team: Abir MD Refat Islam, Hassan Jahid, Jahan Tahmina</p>
+  </div>
+
+  <div class="note">
+    <strong>Design Stage Baseline:</strong> Early v1 interface layouts planned alongside Penpot wireframing prior to UI refinement (adding multi-unit inputs, 250 Hz virtual telemetry demo mode, and unified session state).
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <img src="v1_01_diagnostic_modules_hub.jpg" alt="Diagnostic Folders and Modules Hub" />
+      <div class="caption-title">1. Diagnostic Folders &amp; Modules</div>
+      <div class="caption-sub">Initial vertical module launcher for BMI, Sleep Study, Cardiac, and EEG scoring</div>
+    </div>
+
+    <div class="card">
+      <img src="v1_02_bmi_osa_calculator.jpg" alt="BMI and OSA Risk Calculator" />
+      <div class="caption-title">2. BMI &amp; OSA Risk Calculator</div>
+      <div class="caption-sub">Initial height/weight input layout with standard BMI risk reference ranges</div>
+    </div>
+
+    <div class="card">
+      <img src="v1_03_telemetry_device_setup.jpg" alt="Telemetry Device Setup" />
+      <div class="caption-title">3. Telemetry Device Setup</div>
+      <div class="caption-sub">Early Bluetooth &amp; Wireless IP connection screen (prior to 250 Hz demo mode)</div>
+    </div>
+
+    <div class="card">
+      <img src="v1_04_cardiac_screening.jpg" alt="Cardiac Screening and Symptoms" />
+      <div class="caption-title">4. Cardiac Screening &amp; Symptoms</div>
+      <div class="caption-sub">Resting heart rate &amp; arrhythmia symptom checklist (Bradycardia, Tachycardia, R-R)</div>
+    </div>
+
+    <div class="card">
+      <img src="v1_05_sleep_apnea_scoring.jpg" alt="Score Sleep Data" />
+      <div class="caption-title">5. Sleep Apnea &amp; Respiration Scoring</div>
+      <div class="caption-sub">EDF/CSV upload workflow and inline AHI / minimum SpO2 summary output</div>
+    </div>
+
+    <div class="card">
+      <img src="v1_06_eeg_sleep_staging.jpg" alt="EEG Brainwave Sleep Staging" />
+      <div class="caption-title">6. EEG Brainwave Sleep Staging</div>
+      <div class="caption-sub">Dataset loader with inferred sleep stage (Stage N2) and SNR quality indicator</div>
+    </div>
+  </div>
+</body>
+</html>
