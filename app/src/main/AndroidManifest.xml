@@ -59,9 +59,9 @@
             android:name=".ScoreCardiacDataActivity"
             android:exported="false" />
 
-        <!--8. EEG data Scoring -->
+        <!-- 8. EEG data Scoring -->
         <activity
-            android:name=".EegScoringActivity"
+            android:name=".EEGScoringActivity"
             android:exported="false" />
 
     </application>
