@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- Header -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🌙 Telemetry Device Setup"
+            android:textColor="#0F172A"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="16dp"
+            android:text="Select a connection protocol for overnight sleep recording"
+            android:textColor="#64748B"
+            android:textSize="13sp" />
+
+        <!-- High-Contrast Connection Status Banner -->
+        <TextView
+            android:id="@+id/tvConnectionStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:background="#FEF2F2"
+            android:padding="14dp"
+            android:text="🔴 Status: Disconnected"
+            android:textColor="#DC2626"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <!-- 1. Bluetooth Telemetry -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:background="#F8FAFC"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="1. Bluetooth Telemetry Connection"
+                android:textColor="#0F172A"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="12dp"
+                android:text="Pair directly using native Android Bluetooth system settings."
+                android:textColor="#64748B"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/btnBluetoothSettings"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:backgroundTint="#0284C7"
+                android:text="OPEN ANDROID BLUETOOTH SETTINGS"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- 2. Wireless IP Telemetry -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:background="#F8FAFC"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="2. Wireless IP Telemetry Connection"
+                android:textColor="#0F172A"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="10dp"
+                android:text="Enter local IP address within the same subnet as this phone."
+                android:textColor="#64748B"
+                android:textSize="12sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:orientation="horizontal">
+
+                <EditText
+                    android:id="@+id/etTargetIp"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="2"
+                    android:background="@android:drawable/edit_text"
+                    android:hint="Target IP (e.g. 192.168.1.50)"
+                    android:inputType="phone"
+                    android:paddingHorizontal="12dp"
+                    android:textColor="#0F172A"
+                    android:textSize="14sp" />
+
+                <EditText
+                    android:id="@+id/etTargetPort"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:background="@android:drawable/edit_text"
+                    android:hint="Port (8080)"
+                    android:inputType="number"
+                    android:paddingHorizontal="12dp"
+                    android:textColor="#0F172A"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnVerifyIp"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:backgroundTint="#0284C7"
+                android:text="VERIFY &amp; PAIR WIRELESS IP"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- 3. Simulated Live Stream (Defense Demo Mode) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="18dp"
+            android:background="#EFF6FF"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="3. Virtual Sensor Stream (Defense Demo Mode)"
+                android:textColor="#1E3A8A"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="12dp"
+                android:text="Simulate an active 250 Hz multi-channel PSG/ECG telemetry stream without external hardware."
+                android:textColor="#1D4ED8"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/btnStartDemoMode"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:backgroundTint="#2563EB"
+                android:text="ACTIVATE VIRTUAL TELEMETRY STREAM"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Proceed to Patient History -->
+        <Button
+            android:id="@+id/btnProceedHistory"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:backgroundTint="#059669"
+            android:text="PROCEED TO PATIENT HISTORY →"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F8FAFC"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="❤️ SleepCare AI"
+            android:textColor="#0F172A"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="24dp" />
+
+        <TextView
+            android:id="@+id/tvFormTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Sign In to Your Account"
+            android:textColor="#0F172A"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Email Field -->
+        <EditText
+            android:id="@+id/etEmail"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:hint="Email Address"
+            android:textColor="#0F172A"
+            android:textColorHint="#64748B"
+            android:inputType="textEmailAddress"
+            android:paddingHorizontal="16dp"
+            android:background="@android:drawable/editbox_background"
+            android:layout_marginBottom="12dp" />
+
+        <!-- Institute Name Field -->
+        <EditText
+            android:id="@+id/etInstitute"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:hint="Institute Name"
+            android:textColor="#0F172A"
+            android:textColorHint="#64748B"
+            android:inputType="textCapWords"
+            android:paddingHorizontal="16dp"
+            android:background="@android:drawable/editbox_background"
+            android:visibility="gone"
+            android:layout_marginBottom="12dp" />
+
+        <!-- Password Field -->
+        <EditText
+            android:id="@+id/etPassword"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:hint="Password"
+            android:textColor="#0F172A"
+            android:textColorHint="#64748B"
+            android:inputType="textPassword"
+            android:importantForAutofill="no"
+            android:paddingHorizontal="16dp"
+            android:background="@android:drawable/editbox_background"
+            android:layout_marginBottom="12dp" />
+
+        <!-- Re-type Password Field -->
+        <EditText
+            android:id="@+id/etConfirmPassword"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:hint="Re-type Password"
+            android:textColor="#0F172A"
+            android:textColorHint="#64748B"
+            android:inputType="textPassword"
+            android:paddingHorizontal="16dp"
+            android:background="@android:drawable/editbox_background"
+            android:visibility="gone"
+            android:layout_marginBottom="12dp" />
+
+        <!-- Activation Code Field -->
+        <EditText
+            android:id="@+id/etActivationCode"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:hint="Device Activation Code (e.g. SLEEPCARE-2026)"
+            android:textColor="#0F172A"
+            android:textColorHint="#64748B"
+            android:inputType="textCapCharacters"
+            android:paddingHorizontal="16dp"
+            android:background="@android:drawable/editbox_background"
+            android:visibility="gone"
+            android:layout_marginBottom="16dp" />
+
+        <Button
+            android:id="@+id/btnLogin"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:text="Sign In"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#2563EB"
+            android:layout_marginBottom="16dp" />
+
+        <TextView
+            android:id="@+id/tvToggleMode"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Don't have an account? Create One"
+            android:textColor="#2563EB"
+            android:textSize="14sp"
+            android:padding="8dp" />
+
+    </LinearLayout>
+</ScrollView>
